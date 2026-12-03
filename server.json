@@ -1,6 +1,6 @@
 {
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
-  "name": "io.github.nirvani-company/nirvani-erp",
+  "name": "io.github.Nirvani-Company/nirvani-erp",
   "title": "Nirvani ERP",
   "description": "Connect to your Nirvani ERP workspace for sales, scheduling, billing, reporting, and operations.",
   "repository": {
