@@ -1,0 +1,17 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.nirvani-company/nirvani-erp",
+  "title": "Nirvani ERP",
+  "description": "Connect to your Nirvani ERP workspace for sales, scheduling, billing, reporting, and operations.",
+  "repository": {
+    "url": "https://github.com/Nirvani-Company/nirvani-openai-plugin",
+    "source": "github"
+  },
+  "version": "1.0.0",
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://mcp.nirvani.ai/mcp"
+    }
+  ]
+}
