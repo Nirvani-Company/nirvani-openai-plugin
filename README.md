@@ -35,3 +35,7 @@ codex mcp login nirvani
 To work with a smaller catalog in a manually configured connection, use a URL such as `https://mcp.nirvani.ai/mcp?toolsets=core,money`. Toolsets filter discovery. Choose read-only access at sign-in when a connection must be unable to write. For a first read, ask for the workspace's pipelines. Use a sandbox workspace for trial writes.
 
 [Tool documentation](https://mcp.nirvani.ai/docs) · [Privacy](https://mcp.nirvani.ai/privacy) · [Support](https://mcp.nirvani.ai/support) · [Nirvani for Claude](https://github.com/Nirvani-Company/nirvani-claude-plugin)
+
+## License
+
+[Nirvani Plugin License](LICENSE). Copyright 2026 Nirvani Company. All rights reserved. You may install and run the plugin, unchanged, to use Nirvani with an account you are allowed to use. Beyond that, you may not copy, change, redistribute or resell it. Version 1.0.0 was released under the MIT License and stays under it. Nirvani and the Nirvani logo are trademarks of Nirvani Company; the license does not grant rights to them.
