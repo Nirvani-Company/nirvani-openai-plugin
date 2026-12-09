@@ -20,7 +20,7 @@ The shared rules (confirm before any write, writes that are sent once, do not di
 | Followers | `nirvani_users_list` | `nirvani_contact_followers_add`, `nirvani_contact_followers_remove`, `nirvani_opportunity_followers_add`, `nirvani_opportunity_followers_remove` |
 | Businesses and custom records | `nirvani_businesses_list`, `nirvani_business_get`, `nirvani_object_schemas_list`, `nirvani_object_records_search`, `nirvani_object_record_get`, `nirvani_associations_list`, `nirvani_record_relations_list` | `nirvani_business_create`, `nirvani_business_update`, `nirvani_contact_business_link`, `nirvani_contact_business_unlink`, `nirvani_object_record_create`, `nirvani_object_record_update`, `nirvani_object_record_delete` (admin only), `nirvani_record_relation_create` (admin only), `nirvani_record_relation_delete` (admin only), `nirvani_association_create` (admin only; see nirvani-workspace) |
 
-The README marks which of these are destructive. Updates overwrite the fields you pass; deletes are permanent.
+The [tool reference](https://github.com/Nirvani-Company/nirvani-claude-plugin#tools) marks which of these are destructive. Updates overwrite the fields you pass; deletes are permanent.
 
 ## Id lookup chain
 

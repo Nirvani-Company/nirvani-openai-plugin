@@ -24,7 +24,7 @@ The shared rules are in the nirvani-workspace skill. This skill adds what is spe
 | Stock | `nirvani_inventory_list` | `nirvani_inventory_update` (destructive) |
 | Product collections and the store | `nirvani_product_collections_list`, `nirvani_product_collection_get`, `nirvani_store_settings_get` | `nirvani_product_collection_create`, `nirvani_product_collection_update` (destructive), `nirvani_product_collection_delete` (destructive, admin only) |
 
-Every send, the payment record, the void, and starting or cancelling a recurring invoice are destructive: they reach the customer or cannot be undone. The README marks each one.
+Every send, the payment record, the void, and starting or cancelling a recurring invoice are destructive: they reach the customer or cannot be undone. The [tool reference](https://github.com/Nirvani-Company/nirvani-claude-plugin#tools) marks each one.
 
 ## Id lookup chain
 

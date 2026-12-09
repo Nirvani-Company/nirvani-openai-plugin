@@ -21,7 +21,7 @@ codex plugin marketplace add Nirvani-Company/nirvani-openai-plugin
 codex plugin add nirvani-erp@nirvani-company
 ```
 
-Follow the sign-in prompt, open a new Codex session, and ask it to run `nirvani_whoami`. The plugin includes eight workflow skills from Nirvani Company's public Claude plugin, covering workspace access, sales, inbox, scheduling, billing, marketing, reports, and automations.
+Follow the sign-in prompt, open a new Codex session, and ask it to run `nirvani_whoami`. The plugin includes eight workflow skills covering workspace access, sales, inbox, scheduling, billing, marketing, reports, and automations. The skills point to the full tool reference, which marks every destructive and admin only tool, in the [Nirvani for Claude README](https://github.com/Nirvani-Company/nirvani-claude-plugin#tools).
 
 For a standalone MCP connection without the plugin, use:
 

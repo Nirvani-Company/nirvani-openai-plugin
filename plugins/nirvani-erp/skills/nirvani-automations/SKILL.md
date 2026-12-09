@@ -41,7 +41,7 @@ No-show recovery, the review request and speed to lead:
 
 1. **Status first.** Call the status tool and show the answer: on or off, what it would do next, what it skips and why, any warning or pause.
 2. **Check the role.** If the user is not a workspace admin, stop here.
-3. **Walk the checks** under "Before you switch one on" in the README with the admin.
+3. **Walk the checks** under [Before you switch one on](https://github.com/Nirvani-Company/nirvani-claude-plugin#before-you-switch-one-on) with the admin.
 4. **For the invoice chaser, get a yes to the number.** Read from `nirvani_invoice_chaser_status` how many overdue invoices would get a reminder at the next run, say that this includes invoices overdue before today, and wait for the admin's yes to that number.
 5. **Collect the settings** the admin wants, offering the exact values: channel `email`, `sms` or `sms_and_email` for the invoice chaser and for won deal invoicing when it sends; mode `draft` or `send` for won deal invoicing; channel `email` or `sms` for no-show recovery; for failed payment recovery, whether past-due subscriptions get a task too (includeSubscriptions, left out unless the admin asks for it). For the three that message customers, the admin types or pastes the exact message text, subject and link. Never write the text and save it in the same step. If asked for a suggestion, offer one labelled DRAFT and wait for the admin to send back the final wording themselves.
 6. **Read back** every setting and the full text.
