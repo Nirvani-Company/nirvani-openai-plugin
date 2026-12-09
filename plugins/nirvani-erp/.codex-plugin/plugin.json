@@ -1,9 +1,9 @@
 {
   "name": "nirvani-erp",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "Connect Codex to your Nirvani ERP workspace for sales, scheduling, billing, reporting and operations.",
   "author": { "name": "Nirvani Company" },
-  "license": "MIT",
+  "license": "LicenseRef-Nirvani-Plugin-License",
   "mcpServers": "./.mcp.json",
   "skills": "./skills/",
   "interface": {
