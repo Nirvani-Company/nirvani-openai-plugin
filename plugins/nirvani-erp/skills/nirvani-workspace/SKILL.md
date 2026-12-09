@@ -5,7 +5,7 @@ description: Core rules for working in a Nirvani workspace through the Nirvani c
 
 # Working in a Nirvani workspace
 
-The Nirvani connector exposes 259 tools prefixed `nirvani_`: 111 read tools and 148 write tools. 63 of the write tools are for a workspace admin only. Read tools never change data. Write tools create, change or remove customer records, send real messages, and bill customers. The README lists every tool by area and marks each one that is destructive or for a workspace admin only.
+The Nirvani connector exposes 259 tools prefixed `nirvani_`: 111 read tools and 148 write tools. 63 of the write tools are for a workspace admin only. Read tools never change data. Write tools create, change or remove customer records, send real messages, and bill customers. The [tool reference](https://github.com/Nirvani-Company/nirvani-claude-plugin#tools) lists every tool by area and marks each one that is destructive or for a workspace admin only.
 
 This is the core skill. It holds the rules that apply everywhere. Load the topic skill for the area you are working in:
 
@@ -19,7 +19,7 @@ This is the core skill. It holds the rules that apply everywhere. Load the topic
 | The eleven reports and what each number means | nirvani-reports |
 | The seven automations and how to switch one on | nirvani-automations |
 
-The plugin's slash commands run the common workflows end to end (morning brief, end of day, inbox, review replies, new lead, new client, contact, deal desk, book, after call, invoice, quote to cash, cash, no-shows, win back, pipeline review, week review, owner report, content, clean-up, setup check, automations, team access review, cleanup duplicates, month close). When a request matches one, follow that command's steps.
+The connector serves the common workflows end to end as playbooks (morning brief, end of day, inbox, review replies, new lead, new client, contact, deal desk, book, after call, invoice, quote to cash, cash, no-shows, win back, pipeline review, week review, owner report, content, clean-up, setup check, automations, team access review, cleanup duplicates, month close). When a request matches one, call `nirvani_playbook` with its name and follow the steps it returns. With no name, `nirvani_playbook` lists them all. Reading a playbook changes nothing.
 
 The connector serves the same 27 workflows itself, so they also work where this plugin's commands are not installed. `nirvani_playbook` is a read tool: with no name it lists the playbooks with what each one needs, and with a name (for example morning brief or quote to cash, in any spelling) and what the user gave as input it returns the steps, which name the tools to run and where to stop for the user's yes. Reading a playbook changes nothing. When a command file is loaded, follow the command; otherwise get the playbook.
 
@@ -46,7 +46,7 @@ Every tool works on ids, and ids come from the lookup tools. Never guess one.
 1. **Reads run freely.** Anything that sends a message, sends an invoice, an estimate or a document, records a payment, deletes, publishes, or changes an automation setting is shown as a draft or a plan first, and runs only after the user says yes to that specific item.
 2. **Confirm before any write.** State exactly what will change: the record, the field values, the stage or status, the appointment time and calendar, or the message text and channel. Then call one write tool. After it returns, report the record id.
 3. **One confirmation per customer-facing send. Never batch-send.** "Send them all" is not a confirmation; go one at a time.
-4. **Name destructive and admin only tools as such** when you propose one. The README's Type column says which they are.
+4. **Name destructive and admin only tools as such** when you propose one. The Type column of the [tool reference](https://github.com/Nirvani-Company/nirvani-claude-plugin#tools) says which they are.
 5. **Respect do not disturb.** Before drafting a message, read the contact's settings with `nirvani_contact_get`. Do not draft or send on a channel that is switched off, and say that the channel is off.
 6. **Never invent customer data, amounts or message text presented as the user's.** Label every draft DRAFT. If a fact is missing, ask.
 7. **A missing area is not an error.** When a tool answers that the workspace has not granted access to an area yet, say so plainly, say that a Nirvani admin can allow it, and carry on with the rest.
@@ -116,7 +116,7 @@ What to say before the yes:
 
 ## Make it yours: customizing a workspace
 
-Use this when an owner asks to set the workspace up their way, or to "customize" it. The `/nirvani:customize` command runs this walk, and the connector serves it as the `customize` playbook: when the command file is loaded, follow the command; otherwise call `nirvani_playbook` with the name customize and follow the steps it returns. The steps below are the same order in short. Start with `nirvani_whoami` for the role. Most of the writes below are admin only; when the user is not an admin, do the reads, say which changes need an admin, and stop there.
+Use this when an owner asks to set the workspace up their way, or to "customize" it. The connector serves this walk as the `customize` playbook: call `nirvani_playbook` with the name customize and follow the steps it returns. The steps below are the same order in short. Start with `nirvani_whoami` for the role. Most of the writes below are admin only; when the user is not an admin, do the reads, say which changes need an admin, and stop there.
 
 Work one step at a time, in this order, and skip a step the user does not want. In every step: read first, show what is there, propose the change, and stop for a yes before any write. One change per yes. Name a tool as destructive or admin only when you propose it.
 
@@ -152,7 +152,7 @@ Tool results carry a one line summary followed by JSON. Summarize for the user i
 
 ## When a tool reports an error
 
-- "connection is read-only": the user connected without write access. Ask them to reconnect Nirvani in Claude and allow write access.
+- "connection is read-only": the user connected without write access. Ask them to sign in to Nirvani again in this client (in Codex, `codex mcp login nirvani`) and allow write access.
 - "Only a workspace admin can": the tool is for a workspace admin. Tell the user to ask an admin of their Nirvani workspace; do not look for another route to the same change.
 - "did not confirm": a write that is sent once got no clear answer. Check before trying again, as described above.
 - "workspace connection needs attention": the workspace's platform connection must be reconnected by the Nirvani admin. Tell the user; nothing on their side fixes it.
